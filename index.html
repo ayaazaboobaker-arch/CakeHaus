@@ -3035,6 +3035,114 @@ html.dark-mode .cart-step-label { color: #F5F0EB; }
   .order-preview-back, .order-preview-confirm { flex: none; }
 }
 
+
+/* ========== CHRISTMAS (auto 1 Dec - 6 Jan; preview ?xmas=1, off ?xmas=0). Backup: index.html.bak-christmas ========== */
+.xmas-only { display: none; }
+html.xmas .xmas-only { display: block; }
+#xmasLights { position: fixed; top: 0; left: 0; width: 100%; height: 56px; z-index: 1001; pointer-events: none; }
+#xmasLights svg { display: block; }
+.xb { animation: xtw 2.4s ease-in-out infinite; }
+@keyframes xtw { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+html.xmas .nav { padding-top: 40px; }
+html.xmas .nav.scrolled { padding-top: 32px; }
+#xmasGlow { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, rgba(29,74,56,0.6) 0%, rgba(15,46,35,0.4) 55%, rgba(10,28,21,0.3) 100%); }
+#xmasSnow { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.xs { position: absolute; top: -10px; border-radius: 50%; background: #E9D3A4; opacity: 0; animation: xfall linear infinite; }
+@keyframes xfall { 0% { transform: translate3d(0,-10px,0); opacity: 0; } 10% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { transform: translate3d(var(--dx,0px),105vh,0); opacity: 0; } }
+#xmasOrn { position: absolute; top: 14px; left: 0; width: 100%; height: 240px; z-index: 1; pointer-events: none; }
+#xmasOrn svg { position: absolute; top: 0; }
+#xmasOrn .xo-l { left: 12%; }
+#xmasOrn .xo-r { right: 8%; }
+html.xmas .xmas-eyebrow { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; opacity: 0;
+  font-family: var(--body); font-size: clamp(0.65rem, 1.3vw, 0.85rem); letter-spacing: 5px; text-transform: uppercase;
+  color: var(--light-gold); position: relative; z-index: 5; animation: xfade 1.2s ease 1.6s forwards; }
+@keyframes xfade { to { opacity: 1; } }
+.xmas-banner { text-align: center; padding: 28px 20px 0; }
+.xmas-banner span { display: inline-block; background: #9E1B2C; color: #fff; font-family: var(--body); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; padding: 10px 22px; border-radius: 30px; }
+@media (max-width: 1100px) { #xmasOrn { display: none; } }
+@media (max-width: 768px) { html.xmas .nav { padding-top: 34px; } html.xmas .nav.scrolled { padding-top: 30px; } }
+@media (prefers-reduced-motion: reduce) { .xb, .xs { animation: none; } #xmasSnow { display: none; } html.xmas .xmas-eyebrow { animation: none; opacity: 1; } }
+@media print { #xmasLights, #xmasSnow, #xmasGlow, #xmasOrn, .xmas-eyebrow { display: none !important; } }
+
+/* ===== CHRISTMAS: rest of site (backup: index.html.bak-christmas-landing) ===== */
+html.xmas .scroll-progress { background: linear-gradient(90deg, #9E1B2C, #D4A94F, #2E7D5B); }
+html.xmas .section-label::before, html.xmas .section-label::after { content: ''; display: inline-block; width: 34px; height: 15px; vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 40%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/svg%3E") center/contain no-repeat; }
+html.xmas .section-label::before { margin-right: 10px; }
+html.xmas .section-label::after { margin-left: 10px; transform: scaleX(-1); }
+html.xmas #secCakes, html.xmas #secCupcakes, html.xmas #secReviews { position: relative; }
+html.xmas #secCakes::before, html.xmas #secCupcakes::before, html.xmas #secReviews::before { content: ''; position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: 260px; height: 30px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 30%22%3E%3Cline x1=%220%22 y1=%2215%22 x2=%22100%22 y2=%2215%22 stroke=%22%23B08D57%22 stroke-opacity=%22.55%22/%3E%3Cline x1=%22160%22 y1=%2215%22 x2=%22260%22 y2=%2215%22 stroke=%22%23B08D57%22 stroke-opacity=%22.55%22/%3E%3Cg transform=%22translate%2895 -3%29 scale%28.78%29%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat; pointer-events: none; }
+html.xmas .product-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 22%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0H200V6Q194%2C16 187.5%2C9 Q181%2C19 175%2C6Q169%2C19 162.5%2C9 Q156%2C16 150%2C6Q144%2C16 137.5%2C9 Q131%2C19 125%2C6Q119%2C19 112.5%2C9 Q106%2C16 100%2C6Q94%2C16 87.5%2C9 Q81%2C19 75%2C6Q69%2C19 62.5%2C9 Q56%2C16 50%2C6Q44%2C16 37.5%2C9 Q31%2C19 25%2C6Q19%2C19 12.5%2C9 Q6%2C16 0%2C6Z%22 fill=%22%23FDFBF8%22/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; pointer-events: none; z-index: 3; }
+html.xmas .product-card { position: relative; }
+html.xmas .order-card::after { content: ''; position: absolute; top: -9px; left: 14px; width: 46px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 40%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/svg%3E") center/contain no-repeat; pointer-events: none; }
+html.xmas .cta-section h2::before, html.xmas .cta-section h2::after { content: ''; display: inline-block; width: 56px; height: 25px; vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 40%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/svg%3E") center/contain no-repeat; }
+html.xmas .cta-section h2::before { margin-right: 16px; }
+html.xmas .cta-section h2::after { margin-left: 16px; transform: scaleX(-1); }
+#xmasLights2 { position: absolute; top: 0; left: 0; width: 100%; height: 56px; z-index: 2; pointer-events: none; }
+#xmasSnow2 { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+#xmasSnow2 .xs { background: #C9A55C; }
+.xmas-foot { text-align: center; font-family: var(--heading); font-style: italic; font-size: 0.95rem; color: var(--gold); letter-spacing: 1px; padding: 18px 0 0; }
+.xmas-foot::before, .xmas-foot::after { content: ''; display: inline-block; width: 38px; height: 17px; vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 40%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/svg%3E") center/contain no-repeat; }
+.xmas-foot::before { margin-right: 12px; }
+.xmas-foot::after { margin-left: 12px; transform: scaleX(-1); }
+@media (max-width: 768px) { html.xmas #secCakes::before, html.xmas #secCupcakes::before, html.xmas #secReviews::before { top: 20px; width: 200px; } }
+@media (prefers-reduced-motion: reduce) { #xmasSnow2 { display: none; } }
+@media print { #xmasLights2, #xmasSnow2, .xmas-foot { display: none !important; } }
+
+/* ===== CHRISTMAS hover-glow lights, cart theme, hero greeting (xmas-hover-lights; backups: index.html.bak-christmas-prehover) ===== */
+html.xmas .order-card::after, html.xmas .product-card-body::before, html.xmas .cart-badge::before, html.xmas .cart-drawer-header::after { content: ''; position: absolute; left: 0; width: 100%; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 22%22 width=%22240%22 height=%2222%22%3E%3Cpath d=%22M0%2C2 Q24%2C13 48%2C2 M48%2C2 Q72%2C13 96%2C2 M96%2C2 Q120%2C13 144%2C2 M144%2C2 Q168%2C13 192%2C2 M192%2C2 Q216%2C13 240%2C2 %22 fill=%22none%22 stroke=%22%238a8a5c%22 stroke-width=%221.5%22/%3E%3Crect x=%2222%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%2224%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23F2B134%22 opacity=%22.25%22/%3E%3Cellipse cx=%2224%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23F2B134%22/%3E%3C/g%3E%3Crect x=%2270%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%2272%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23D62839%22 opacity=%22.25%22/%3E%3Cellipse cx=%2272%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23D62839%22/%3E%3C/g%3E%3Crect x=%22118%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%22120%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%232E8B57%22 opacity=%22.25%22/%3E%3Cellipse cx=%22120%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%232E8B57%22/%3E%3C/g%3E%3Crect x=%22166%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%22168%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23F2B134%22 opacity=%22.25%22/%3E%3Cellipse cx=%22168%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23F2B134%22/%3E%3C/g%3E%3Crect x=%22214%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%22216%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23C5283A%22 opacity=%22.25%22/%3E%3Cellipse cx=%22216%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23C5283A%22/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 22px repeat-x; pointer-events: none; transition: opacity 0.4s, filter 0.4s; }
+html.xmas .order-card::after { top: 0; }
+html.xmas .product-card-body { position: relative; }
+html.xmas .product-card-body::before { top: -12px; }
+html.xmas .cart-badge::before { top: -14px; z-index: 2; }
+html.xmas .cart-drawer-header { position: relative; background: linear-gradient(160deg,#17503B 0%,#0F3B2C 100%); border-bottom: 1px solid rgba(231,200,115,0.5); }
+html.xmas .cart-drawer-header::after { top: 100%; z-index: 3; }
+@keyframes xglow { 0%,100% { filter: saturate(1.3) brightness(1.1) drop-shadow(0 0 3px rgba(255,214,120,0.7)); } 50% { filter: saturate(1.5) brightness(1.3) drop-shadow(0 0 10px rgba(255,226,150,1)); } }
+@media (hover: hover) {
+  html.xmas .order-card::after, html.xmas .product-card-body::before, html.xmas .cart-badge::before, html.xmas .cart-drawer-header::after { opacity: 0.5; filter: saturate(0.6); }
+  html.xmas .order-card:hover::after, html.xmas .product-card:hover .product-card-body::before, html.xmas .cart-badge:hover::before, html.xmas .cart-drawer:hover .cart-drawer-header::after { opacity: 1; animation: xglow 1.8s ease-in-out infinite; }
+}
+@media (hover: none) {
+  html.xmas .order-card::after, html.xmas .product-card-body::before, html.xmas .cart-badge::before, html.xmas .cart-drawer-header::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 22%22 width=%22240%22 height=%2222%22%3E%3Cpath d=%22M0%2C2 Q24%2C13 48%2C2 M48%2C2 Q72%2C13 96%2C2 M96%2C2 Q120%2C13 144%2C2 M144%2C2 Q168%2C13 192%2C2 M192%2C2 Q216%2C13 240%2C2 %22 fill=%22none%22 stroke=%22%238a8a5c%22 stroke-width=%221.5%22/%3E%3Crect x=%2222%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cellipse cx=%2224%22 cy=%2214%22 rx=%229%22 ry=%2210%22 fill=%22%23FFD76A%22 opacity=%220%22%3E%3Canimate attributeName=%22opacity%22 values=%220%3B.55%3B0%3B0%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-2.00s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Cellipse cx=%2224%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23F2B134%22 opacity=%22.3%22%3E%3Canimate attributeName=%22opacity%22 values=%22.3%3B1%3B.3%3B.3%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-2.00s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Crect x=%2270%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cellipse cx=%2272%22 cy=%2214%22 rx=%229%22 ry=%2210%22 fill=%22%23FFD76A%22 opacity=%220%22%3E%3Canimate attributeName=%22opacity%22 values=%220%3B.55%3B0%3B0%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-1.60s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Cellipse cx=%2272%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23D62839%22 opacity=%22.3%22%3E%3Canimate attributeName=%22opacity%22 values=%22.3%3B1%3B.3%3B.3%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-1.60s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Crect x=%22118%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cellipse cx=%22120%22 cy=%2214%22 rx=%229%22 ry=%2210%22 fill=%22%23FFD76A%22 opacity=%220%22%3E%3Canimate attributeName=%22opacity%22 values=%220%3B.55%3B0%3B0%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-1.20s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Cellipse cx=%22120%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%232E8B57%22 opacity=%22.3%22%3E%3Canimate attributeName=%22opacity%22 values=%22.3%3B1%3B.3%3B.3%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-1.20s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Crect x=%22166%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cellipse cx=%22168%22 cy=%2214%22 rx=%229%22 ry=%2210%22 fill=%22%23FFD76A%22 opacity=%220%22%3E%3Canimate attributeName=%22opacity%22 values=%220%3B.55%3B0%3B0%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-0.80s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Cellipse cx=%22168%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23F2B134%22 opacity=%22.3%22%3E%3Canimate attributeName=%22opacity%22 values=%22.3%3B1%3B.3%3B.3%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-0.80s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Crect x=%22214%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cellipse cx=%22216%22 cy=%2214%22 rx=%229%22 ry=%2210%22 fill=%22%23FFD76A%22 opacity=%220%22%3E%3Canimate attributeName=%22opacity%22 values=%220%3B.55%3B0%3B0%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-0.40s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3Cellipse cx=%22216%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23C5283A%22 opacity=%22.3%22%3E%3Canimate attributeName=%22opacity%22 values=%22.3%3B1%3B.3%3B.3%22 keyTimes=%220%3B.18%3B.42%3B1%22 dur=%222.0s%22 begin=%22-0.40s%22 repeatCount=%22indefinite%22/%3E%3C/ellipse%3E%3C/svg%3E"); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .order-card:hover::after, html.xmas .product-card:hover .product-card-body::before, html.xmas .cart-badge:hover::before, html.xmas .cart-drawer:hover .cart-drawer-header::after { animation: none; filter: saturate(1.3) brightness(1.2) drop-shadow(0 0 6px rgba(255,220,130,0.9)); }
+  html.xmas .cart-badge::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 22%22 width=%22240%22 height=%2222%22%3E%3Cpath d=%22M0%2C2 Q24%2C13 48%2C2 M48%2C2 Q72%2C13 96%2C2 M96%2C2 Q120%2C13 144%2C2 M144%2C2 Q168%2C13 192%2C2 M192%2C2 Q216%2C13 240%2C2 %22 fill=%22none%22 stroke=%22%238a8a5c%22 stroke-width=%221.5%22/%3E%3Crect x=%2222%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%2224%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23F2B134%22 opacity=%22.25%22/%3E%3Cellipse cx=%2224%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23F2B134%22/%3E%3C/g%3E%3Crect x=%2270%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%2272%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23D62839%22 opacity=%22.25%22/%3E%3Cellipse cx=%2272%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23D62839%22/%3E%3C/g%3E%3Crect x=%22118%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%22120%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%232E8B57%22 opacity=%22.25%22/%3E%3Cellipse cx=%22120%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%232E8B57%22/%3E%3C/g%3E%3Crect x=%22166%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%22168%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23F2B134%22 opacity=%22.25%22/%3E%3Cellipse cx=%22168%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23F2B134%22/%3E%3C/g%3E%3Crect x=%22214%22 y=%226%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%238a8a5c%22/%3E%3Cg%3E%3Cellipse cx=%22216%22 cy=%2214%22 rx=%227%22 ry=%228%22 fill=%22%23C5283A%22 opacity=%22.25%22/%3E%3Cellipse cx=%22216%22 cy=%2214%22 rx=%223.5%22 ry=%225%22 fill=%22%23C5283A%22/%3E%3C/g%3E%3C/svg%3E"); }
+}
+html.xmas .cart-badge { background: #0F3B2C; border-color: #E7C873; color: #E7C873; }
+html.xmas .cart-badge svg { fill: #E7C873; }
+html.xmas .cart-badge:hover { background: #E7C873; color: #0F3B2C; border-color: #FFE9B0; box-shadow: 0 0 24px rgba(231,200,115,0.55), 0 14px 36px rgba(0,0,0,0.4); }
+html.xmas .cart-badge:hover svg { fill: #0F3B2C; }
+html.xmas .cart-badge:hover .cart-badge-count { background: #0F3B2C; color: #E7C873; }
+html.xmas .cart-drawer-header h3 { color: #F5F0EB; }
+html.xmas .cart-drawer-header h3::before { content: ''; display: inline-block; width: 38px; height: 17px; margin-right: 10px; vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 40%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/svg%3E") center/contain no-repeat; }
+html.xmas .cart-drawer-close { color: #F5F0EB; border-color: rgba(231,200,115,0.6); }
+html.xmas .cart-drawer-close:hover { border-color: #E7C873; color: #E7C873; }
+html.xmas .cart-drawer-footer { border-top-color: rgba(231,200,115,0.5); }
+html.xmas .cart-ready-btn { background: #9E1B2C; color: #fff; }
+html.xmas .cart-ready-btn:hover { box-shadow: 0 0 20px rgba(231,200,115,0.55), 0 8px 20px rgba(158,27,44,0.35); }
+html.xmas .cart-empty::before { content: ''; display: block; width: 72px; height: 32px; margin: 0 auto 14px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 40%22%3E%3Cpath d=%22M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z%22 fill=%22%233A8F63%22/%3E%3Cpath d=%22M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z%22 fill=%22%232C7650%22/%3E%3Ccircle cx=%2245%22 cy=%2221%22 r=%225%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2238%22 cy=%2226%22 r=%224%22 fill=%22%23D62839%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%224%22 fill=%22%23B3202F%22/%3E%3C/svg%3E") center/contain no-repeat; }
+html.xmas.xmas-hot #xmasLights .xb { filter: brightness(1.4) drop-shadow(0 0 14px #FFE08A) !important; animation: none; opacity: 1; }
+@media (max-width: 600px) { html.xmas .xmas-eyebrow { letter-spacing: 2.5px; gap: 10px; text-align: center; } .xmas-eyebrow svg { width: 40px; height: 18px; } }
+@media print { .cart-badge::before, .cart-drawer-header::after { display: none !important; } }
+
+/* ===== CHRISTMAS wavy greeting band (xmas-wave; backup: index.html.bak-christmas-prewave) ===== */
+html.xmas .content-wrapper { display: flow-root; }
+html.xmas .xmas-wave { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; box-sizing: border-box; margin: 28px 0 0; padding: 76px 24px;
+  background: radial-gradient(ellipse at 50% 50%, #1c342a 0%, #15261e 60%, #101815 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 360 36%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C18 C60%2C0 120%2C0 180%2C18 C240%2C36 300%2C36 360%2C18 L360%2C36 L0%2C36 Z%22 fill=%22%23000%22/%3E%3C/svg%3E") 0 0/360px 36px repeat-x, linear-gradient(#000,#000) 0 35px/100% calc(100% - 70px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 360 36%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0 L360%2C0 L360%2C18 C300%2C0 240%2C0 180%2C18 C120%2C36 60%2C36 0%2C18 Z%22 fill=%22%23000%22/%3E%3C/svg%3E") 0 100%/360px 36px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 360 36%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C18 C60%2C0 120%2C0 180%2C18 C240%2C36 300%2C36 360%2C18 L360%2C36 L0%2C36 Z%22 fill=%22%23000%22/%3E%3C/svg%3E") 0 0/360px 36px repeat-x, linear-gradient(#000,#000) 0 35px/100% calc(100% - 70px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 360 36%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0%2C0 L360%2C0 L360%2C18 C300%2C0 240%2C0 180%2C18 C120%2C36 60%2C36 0%2C18 Z%22 fill=%22%23000%22/%3E%3C/svg%3E") 0 100%/360px 36px repeat-x; animation: xwave 16s linear infinite; }
+@keyframes xwave { from { -webkit-mask-position: 0 0, 0 35px, 0 100%; mask-position: 0 0, 0 35px, 0 100%; } to { -webkit-mask-position: 360px 0, 0 35px, -360px 100%; mask-position: 360px 0, 0 35px, -360px 100%; } }
+.xmas-wave p { margin: 0; text-align: center; font-family: var(--heading); font-style: italic; font-size: clamp(1.1rem, 2.8vw, 1.9rem); color: #F5F0EB; letter-spacing: 0.5px; }
+.xmas-wave p b { font-weight: 500; color: #E7C873; }
+@media (max-width: 600px) { html.xmas .xmas-wave { padding: 64px 14px; gap: 10px; } .xmas-wave svg { width: 40px; height: 18px; } }
+@media (prefers-reduced-motion: reduce) { html.xmas .xmas-wave { animation: none; } }
+@media print { .xmas-wave { display: none !important; } }
+
+/* ===== CHRISTMAS: travelling glow wave on touch devices (xmas-wave-lights) ===== */
+@keyframes xwv { 0% { opacity: 0.3; filter: none; } 22% { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 12px #FFE08A); } 50%, 100% { opacity: 0.3; filter: none; } }
+.xb.xw { animation-name: xwv; animation-duration: 2.4s; }
+@media (prefers-reduced-motion: reduce) { .xb.xw { animation: none; } }
 </style>
 </head>
 <body>
@@ -3109,10 +3217,16 @@ html.dark-mode .cart-step-label { color: #F5F0EB; }
 
 <!-- WebGL Hero Canvas -->
 <canvas id="heroCanvas" aria-hidden="true"></canvas>
+<div id="xmasGlow" class="xmas-only" aria-hidden="true"></div>
+<div id="xmasSnow" class="xmas-only" aria-hidden="true"></div>
+<div id="xmasLights" class="xmas-only" aria-hidden="true"></div>
+<div id="xmasSnow2" class="xmas-only" aria-hidden="true"></div>
 
 <!-- Hero Section -->
 <section class="hero" id="hero" aria-label="Hero">
+    <div id="xmasOrn" class="xmas-only" aria-hidden="true"><svg class="xo-l" viewBox="0 0 320 240" width="320" height="240"><line x1="70" y1="0" x2="70" y2="120" stroke="#D4A94F" stroke-width="1.5"/><rect x="66" y="120" width="8" height="6" fill="#D4A94F"/><circle cx="70" cy="139" r="13" fill="#B3202F"/><ellipse cx="66" cy="134" rx="4" ry="2.6" fill="#fff" opacity=".3"/><line x1="150" y1="0" x2="150" y2="170" stroke="#D4A94F" stroke-width="1.5"/><rect x="146" y="170" width="8" height="6" fill="#D4A94F"/><circle cx="150" cy="187" r="11" fill="#D4A94F"/><ellipse cx="146" cy="182" rx="4" ry="2.6" fill="#fff" opacity=".3"/><line x1="235" y1="0" x2="235" y2="90" stroke="#D4A94F" stroke-width="1.5"/><rect x="231" y="90" width="8" height="6" fill="#D4A94F"/><circle cx="235" cy="106" r="10" fill="#B3202F"/><ellipse cx="231" cy="101" rx="4" ry="2.6" fill="#fff" opacity=".3"/></svg><svg class="xo-r" viewBox="0 0 320 240" width="320" height="240"><line x1="90" y1="0" x2="90" y2="95" stroke="#D4A94F" stroke-width="1.5"/><rect x="86" y="95" width="8" height="6" fill="#D4A94F"/><circle cx="90" cy="111" r="10" fill="#D4A94F"/><ellipse cx="86" cy="106" rx="4" ry="2.6" fill="#fff" opacity=".3"/><line x1="175" y1="0" x2="175" y2="175" stroke="#D4A94F" stroke-width="1.5"/><rect x="171" y="175" width="8" height="6" fill="#D4A94F"/><circle cx="175" cy="195" r="14" fill="#B3202F"/><ellipse cx="171" cy="190" rx="4" ry="2.6" fill="#fff" opacity=".3"/><line x1="255" y1="0" x2="255" y2="125" stroke="#D4A94F" stroke-width="1.5"/><rect x="251" y="125" width="8" height="6" fill="#D4A94F"/><circle cx="255" cy="143" r="12" fill="#D4A94F"/><ellipse cx="251" cy="138" rx="4" ry="2.6" fill="#fff" opacity=".3"/></svg></div>
   <div class="hero-content" id="heroContent">
+    <div class="xmas-only xmas-eyebrow"><svg viewBox="0 0 90 40" width="64" height="28" style="transform:scaleX(1)" aria-hidden="true"><path d="M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z" fill="#3A8F63"/><path d="M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z" fill="#2C7650"/><circle cx="45" cy="21" r="5" fill="#D62839"/><circle cx="38" cy="26" r="4" fill="#D62839"/><circle cx="52" cy="26" r="4" fill="#B3202F"/></svg><span>Merry Christmas</span><svg viewBox="0 0 90 40" width="64" height="28" style="transform:scaleX(-1)" aria-hidden="true"><path d="M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z" fill="#3A8F63"/><path d="M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z" fill="#2C7650"/><circle cx="45" cy="21" r="5" fill="#D62839"/><circle cx="38" cy="26" r="4" fill="#D62839"/><circle cx="52" cy="26" r="4" fill="#B3202F"/></svg></div>
     <h1 class="hero-title" id="heroTitle"></h1>
     <p class="hero-subtitle" id="heroSubtitle">Handcrafted in Pretoria</p>
     <div class="hero-scroll-hint" id="scrollHint" aria-hidden="true">
@@ -3131,6 +3245,8 @@ html.dark-mode .cart-step-label { color: #F5F0EB; }
 
 <!-- Content Sections -->
 <div class="content-wrapper">
+  <div class="xmas-only xmas-wave" role="note"><svg viewBox="0 0 90 40" width="64" height="28" style="transform:scaleX(1);flex:none" aria-hidden="true"><path d="M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z" fill="#3A8F63"/><path d="M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z" fill="#2C7650"/><circle cx="45" cy="21" r="5" fill="#D62839"/><circle cx="38" cy="26" r="4" fill="#D62839"/><circle cx="52" cy="26" r="4" fill="#B3202F"/></svg><p><b>CakeHaus</b> wishes you a Merry Christmas</p><svg viewBox="0 0 90 40" width="64" height="28" style="transform:scaleX(-1);flex:none" aria-hidden="true"><path d="M45 20 C35 4 12 6 4 18 C16 26 34 28 45 20Z" fill="#3A8F63"/><path d="M45 20 C55 36 78 34 86 22 C74 14 56 12 45 20Z" fill="#2C7650"/><circle cx="45" cy="21" r="5" fill="#D62839"/><circle cx="38" cy="26" r="4" fill="#D62839"/><circle cx="52" cy="26" r="4" fill="#B3202F"/></svg></div>
+  <div class="xmas-banner" id="xmasBanner" style="display:none;"><span>Christmas orders close <b id="xmasCutoff" style="font-weight:500"></b></span></div>
 
   <!-- STORY SECTION (V2-style centered) -->
   <section class="section about-centered" id="secStory" aria-label="Our Story">
@@ -3501,6 +3617,7 @@ html.dark-mode .cart-step-label { color: #F5F0EB; }
 
 <!-- CTA Section -->
 <section class="cta-section" id="secCTA" aria-label="Order">
+  <div id="xmasLights2" class="xmas-only" aria-hidden="true"></div>
   <h2>Ready to Order?</h2>
   <p>Send us a message on WhatsApp and let us sweeten your day</p>
   <a class="cta-btn magnetic" href="https://wa.me/27753399401" target="_blank" rel="noopener">Order on WhatsApp</a>
@@ -3546,6 +3663,7 @@ html.dark-mode .cart-step-label { color: #F5F0EB; }
     <span class="footer-dot">&middot;</span>
     <a href="tel:0753399401">075 339 9401</a>
   </div>
+  <p class="xmas-only xmas-foot">Merry Christmas from all of us at CakeHaus</p>
   <div class="footer-bottom">
     <p>&copy; 2026 CakeHaus. Handcrafted in Pretoria.</p>
   </div>
@@ -5997,6 +6115,77 @@ window.addEventListener('DOMContentLoaded', function() {
     banner.classList.remove('visible');
     setTimeout(function() { banner.style.display = 'none'; }, 400);
   });
+})();
+</script>
+<script>
+// CHRISTMAS LAYER: lights, snow, ornaments. Auto-on 1 Dec - 6 Jan. Preview: ?xmas=1  Off: ?xmas=0
+(function() {
+  var XMAS_CUTOFF = ''; // e.g. '20 December' (shows the "Christmas orders close ..." banner when set)
+  var q = location.search.match(/[?&]xmas=([01])/), on;
+  if (q) { on = q[1] === '1'; }
+  else { var n = new Date(); on = n.getMonth() === 11 || (n.getMonth() === 0 && n.getDate() <= 6); }
+  if (!on) return;
+  document.documentElement.classList.add('xmas');
+  var cols = ['#FFE9B0', '#F4C766', '#FFF6DC', '#E5384B', '#F4C766', '#FFE9B0'];
+  var holders = [document.getElementById('xmasLights'), document.getElementById('xmasLights2')];
+  function build() { holders.forEach(buildOne); }
+  function buildOne(holder) {
+    if (!holder) return;
+    var W = window.innerWidth, swTarget = W < 600 ? 150 : (W < 1100 ? 200 : 240);
+    var n = Math.max(2, Math.round(W / swTarget)), sw = W / n, per = Math.max(3, Math.round(sw / 52)), sag = 12;
+    var d = '', b = '', k = 0, wave = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    for (var i = 0; i < n; i++) {
+      var x0 = i * sw, x2 = (i + 1) * sw, x1 = x0 + sw / 2, y0 = 4, y1 = 4 + sag * 2;
+      d += 'M' + x0.toFixed(1) + ',' + y0 + ' Q' + x1.toFixed(1) + ',' + y1 + ' ' + x2.toFixed(1) + ',' + y0 + ' ';
+      for (var j = 0; j < per; j++, k++) {
+        var t = (j + 0.5) / per, u = 1 - t;
+        var x = u * u * x0 + 2 * u * t * x1 + t * t * x2, y = u * u * y0 + 2 * u * t * y1 + t * t * y0;
+        var c = cols[k % cols.length], dl = wave ? (2.4 - ((k * 0.18) % 2.4)).toFixed(2) : ((k * 0.37) % 2.4).toFixed(2);
+        b += '<rect x="' + (x - 2.5).toFixed(1) + '" y="' + y.toFixed(1) + '" width="5" height="5" rx="1" fill="#6b6a4a"/>' +
+             '<ellipse class="xb' + (wave ? ' xw' : '') + '" cx="' + x.toFixed(1) + '" cy="' + (y + 11).toFixed(1) + '" rx="4.5" ry="6.5" fill="' + c +
+             '" style="filter:drop-shadow(0 0 6px ' + c + ');animation-delay:-' + dl + 's"/>';
+      }
+    }
+    holder.innerHTML = '<svg width="' + W + '" height="56" viewBox="0 0 ' + W + ' 56" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#6b6a4a" stroke-width="2"/>' + b + '</svg>';
+  }
+  build();
+  var rt; window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(build, 200); });
+  var snow = document.getElementById('xmasSnow');
+  if (snow) {
+    var cnt = window.innerWidth < 768 ? 22 : 40, h = '';
+    for (var s = 0; s < cnt; s++) {
+      var sz = 2 + Math.random() * 3, dur = 9 + Math.random() * 8;
+      h += '<span class="xs" style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) +
+           'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's;--dx:' + Math.round(Math.random() * 80 - 40) + 'px"></span>';
+    }
+    snow.innerHTML = h;
+  }
+  var glow = document.getElementById('xmasGlow'), ticking = false;
+  function fadeHero() {
+    ticking = false;
+    var o = Math.max(0, 1 - (window.pageYOffset || 0) / (window.innerHeight * 0.9)).toFixed(2);
+    if (glow) glow.style.opacity = o;
+    if (snow) snow.style.opacity = o;
+  }
+  window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(fadeHero); } }, { passive: true });
+  fadeHero();
+  var hot = false;
+  window.addEventListener('mousemove', function(e) {
+    var h = e.clientY < 64;
+    if (h !== hot) { hot = h; document.documentElement.classList.toggle('xmas-hot', h); }
+  }, { passive: true });
+  var snow2 = document.getElementById('xmasSnow2');
+  if (snow2) {
+    var c2 = window.innerWidth < 768 ? 8 : 14, h2 = '';
+    for (var s2 = 0; s2 < c2; s2++) {
+      var z2 = 3 + Math.random() * 3, du = 14 + Math.random() * 10;
+      h2 += '<span class="xs" style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + z2.toFixed(1) + 'px;height:' + z2.toFixed(1) +
+            'px;animation-duration:' + du.toFixed(1) + 's;animation-delay:-' + (Math.random() * du).toFixed(1) + 's;--dx:' + Math.round(Math.random() * 120 - 60) + 'px"></span>';
+    }
+    snow2.innerHTML = h2;
+  }
+  var bn = document.getElementById('xmasBanner'), cu = document.getElementById('xmasCutoff');
+  if (bn && cu && XMAS_CUTOFF) { cu.textContent = XMAS_CUTOFF; bn.style.display = 'block'; }
 })();
 </script>
 </body>
